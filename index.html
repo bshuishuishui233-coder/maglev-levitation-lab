@@ -348,6 +348,15 @@ const I18N = {
   "再调一调就好啦": "Just tune it a bit more",
   "再调整一下就好": "Just adjust it a bit more",
   "继续调整相关参数": "Keep adjusting the relevant parameter",
+  "打开控制器": "Turn the controller back on",
+  "把目标间隙调到": "Set the target gap to",
+  "把速度降到": "Reduce the speed to",
+  "把载客减到": "Reduce the load to",
+  "把电流上限调到": "Set the current limit to",
+  "把弯道半径加大到": "Increase the curve radius to",
+  "把控制器切到": "Switch the controller to",
+  "回到初始参数重新开始": "Reset to the initial parameters and start over",
+  "正在帮你调好，稍等一下。": "Fixing it for you — one moment.",
   "当前系统稳定，无需处置；可调高速度或点「施加扰动」观察闭环响应。": "The system is stable — no action needed. Raise the speed or tap \"Disturb\" to watch the closed loop respond.",
   "目前一切正常，不需要调整，您做得很好。": "Everything looks normal — no adjustment needed. Well done.",
   "现在一切正常，继续保持就好！": "All good — keep it up!",
@@ -1548,7 +1557,7 @@ const oscBuf=[];
 /* 状态判定用「控制器看到的间隙」：传感器漂移时，实际间隙天然比目标低 1.2 mm，
    若用实际间隙判定，正确处置（目标 +1.2 mm 并切 PID）反而永远判不到稳定。 */
 function judge(){
-  oscBuf.push(S.g); if(oscBuf.length>300) oscBuf.shift();
+  oscBuf.push(S.g); if(oscBuf.length>100) oscBuf.shift();   // 近期 1.6s 窗口：稳了就立刻判稳，不被起浮瞬态拖住
   let mn=Infinity,mx=-Infinity;
   for(let i=0;i<oscBuf.length;i++){ if(oscBuf[i]<mn)mn=oscBuf[i]; if(oscBuf[i]>mx)mx=oscBuf[i]; }
   const amp=(mx-mn)/MM;
@@ -2585,8 +2594,8 @@ function clearHot(){
 /* ═════════ 单一调参场景：调完即评估 → 稳了撒花，出问题停下告知 ═════════
    设计：用户动过一个控件后，标记 PENDING_EVAL；等物理收敛（loop 里 1.6s）
    评估一次 diagnose()。整个过程没有任何自动播报，文字不晃。 */
-let PENDING_EVAL=false, evalHold=0, lastResultKey='';
-function markAdjusted(){ PENDING_EVAL=true; evalHold=0; }   // 控件变化时调用
+let PENDING_EVAL=false, evalHold=0, lastResultKey='', EVAL_DELAY=1.8;
+function markAdjusted(){ PENDING_EVAL=true; evalHold=0; EVAL_DELAY=1.8; }   // 控件变化时调用
 
 /* 撒花：彩纸从画布顶部散落，独立于物理粒子 */
 let CONFETTI=[];
@@ -2621,6 +2630,7 @@ function drawConfetti(){
 
 /* 评估一次调参结果 */
 function evaluateAdjustment(){
+  EVAL_DELAY=1.8;
   if(S.frozen||S.down||FIX_BUSY) return;   // 一键调整执行中不评估，避免被重新冻结打断
   const dg=diagnose();
   if(dg.key==='ok'||dg.key==='faultOK'||dg.sev===0){
@@ -2639,8 +2649,8 @@ function showProblem(dg){
   lastResultKey=dg.key;
   if(!S.frozen) freezeScene(dg.key==='contact'?'contact':(dg.key==='landed'?'landed':'oscillating'));
   const s=(VOICE[dg.key]||VOICE.settling), fn=s[AUD]||s.adult, m=fn();
-  const a=actFor(dg);
-  const where=a&&a.tip ? a.tip : (AUD==='kid'?'再调一调就好啦':(AUD==='elder'?'再调整一下就好':'继续调整相关参数'));
+  const plan=planFix(dg.key);
+  const where=plan.tip || (AUD==='kid'?'再调一调就好啦':(AUD==='elder'?'再调整一下就好':'继续调整相关参数'));
   const wrap=document.getElementById('cvwrap');
   const card=document.getElementById('frozCard');
   if(card){
@@ -2662,47 +2672,167 @@ function showProblem(dg){
   say('<b>'+m.o+'</b><br>'+m.m+'<br><b style="color:var(--ye)">已停下 —— 点「一键调整」自动修好，或继续自己调。</b>','s-bad',true);
 }
 
-/* 一键调整：把当前问题快速修到稳定（复用诊断→建议动作，必要时多步）
-   记住冻结时的真实问题：resumeFromFrozen 后物理会瞬间进入 settling/sev=0 的
-   "假稳定"态，若直接 diagnose 会误判为已好、一步都不做 —— 所以首步强制按
-   冻结时记录的问题来修，之后每步等物理收敛再重新诊断。 */
+/* ═════════ 一键调整：对症求解，而不是一律拉回初始工作点 ═════════
+   旧实现靠 diagnose()→actFor() 循环试错，存在两个根因：
+   1) 定格恢复瞬间物理处于 settling/sev=0 的"假稳定"，诊断直接判 ok，
+      控制台上的「一键调整」不带 seed 时会一步都不做；
+   2) oscBuf 保留着旧参数下的振荡历史，改完 Kd 仍判振荡，于是不断加码，
+      并把 gap 一律拉回 8mm、连带乱改 Kd/Ki/控制器，还常常修不收敛。
+   新实现：把候选参数组合放进同一套物理方程做离线仿真，挑出「改动最小且
+   确实能稳定收敛」的一组，一次性应用并清空振荡历史，再交给正常评估撒花。 */
 let FIX_BUSY=false;
+
+function setPatch(p){
+  if('ctrl'  in p) S.ctrl=p.ctrl;
+  if('gap'   in p) S.gRef=p.gap*MM;
+  if('load'  in p){ S.load=p.load; S.m=NOMLOAD()+p.load*60; }
+  if('speed' in p) S.speed=p.speed;
+  if('imax'  in p) S.Imax=p.imax;
+  if('curve' in p) S.curve=p.curve;
+  if('kp'    in p) S.Kp=p.kp;
+  if('kd'    in p) S.Kd=p.kd;
+  if('ki'    in p) S.Ki=p.ki;
+  if('type'  in p) S.type=p.type;
+  if('fault' in p) S.fault=p.fault;
+}
+function patchCost(p){
+  let c=0;
+  if('gap'   in p) c+=Math.abs(p.gap-rmm())*2.5+2;
+  if('speed' in p) c+=Math.abs(p.speed-S.speed)*0.04+2;
+  if('load'  in p) c+=Math.abs(p.load-S.load)*0.06+2;
+  if('imax'  in p) c+=Math.abs(p.imax-S.Imax)*0.25+2;
+  if('curve' in p) c+=Math.abs(p.curve-S.curve)/400+12;   // 弯道是线路条件，优先降速而非把弯道抹平
+  if('kp'    in p) c+=Math.abs(p.kp-S.Kp)/2500+2;
+  if('kd'    in p) c+=Math.abs(p.kd-S.Kd)/400+2;
+  if('ki'    in p) c+=Math.abs(p.ki-S.Ki)/1800+2;
+  if('type'  in p && p.type!==S.type) c+=3;
+  if('ctrl'  in p && p.ctrl!==S.ctrl) c+=3;
+  if('fault' in p && p.fault!==S.fault) c+=3;
+  return c;
+}
+/* 用真实物理方程离线验证一组参数能否从起浮收敛到稳定。
+   判据直接对齐 judge()+diagnose()，避免求解器说"稳"而实际仍报问题的假阳性。 */
+function simStable(p){
+  const bak={}; for(const k in S) bak[k]=S[k];
+  const ob=oscBuf.slice();
+  setPatch(p);
+  S.g=8*MM; S.v=0; S.integ=0; S.down=false; S.state='settling'; S.frozen=null;
+  S.latAcc=latAcc(); S.guideUse=guideUse();
+  oscBuf.length=0;
+  const N=Math.round(6/DT), sampleEvery=Math.round(0.016/DT);
+  let bad=false;
+  for(let i=0;i<N;i++){
+    if(step(DT)){ bad=true; break; }
+    S.latAcc=latAcc(); S.guideUse=guideUse();
+    if(i%sampleEvery===0) S.state=judge();   // 与实际 loop 同频同构，消除假阳性
+  }
+  const key = bad ? 'landed' : diagnose().key;
+  const stable = (key==='ok'||key==='faultOK');
+  for(const k in bak) S[k]=bak[k];
+  oscBuf.length=0; for(let i=0;i<ob.length;i++) oscBuf.push(ob[i]);
+  return stable;
+}
+/* 生成候选：既有讲解引擎的人群降级建议，也有按物理根因的针对性方案 */
+function fixCandidates(seedKey){
+  const has=c=>AU_().ctls.indexOf(c)>=0;
+  const ok=p=>{ for(const k in p) if(k!=='ctrl'&&k!=='fault'&&!has(k)) return false; return true; };
+  const C=[];
+  const add=p=>{ if(p&&ok(p)) C.push(p); };
+  add({});                                        // 当前参数已稳 → 零改动
+  const dg=seedKey?k(seedKey,2,{}):diagnose();
+  const a=actFor(dg);
+  if(a&&a.ctl&&a.ctl!=='reset'){
+    const p={}; p[a.ctl]=a.to;
+    if(a.also==='type'||a.ctl==='type') p.type='PID';
+    if(a.kiTo) p.ki=a.kiTo;
+    add(p);
+  }
+  if(!S.ctrl) add({ctrl:true});
+  if(S.fault==='volt'){
+    add({type:'PID',ki:3500}); add({type:'PID',ki:3500,imax:80});
+    if(AUD==='kid') add({imax:Math.min(80,S.Imax+15)});
+    if(AUD==='elder') add({load:Math.max(0,S.load-100)});
+  }
+  if(S.fault==='sensor'){
+    add({gap:+(rmm()+1.2).toFixed(1),type:'PID',ki:1200});
+    add({gap:+(rmm()+1.2).toFixed(1)});
+  }
+  if(S.fault==='derate'){
+    add({imax:80}); add({type:'PID',ki:3000}); add({load:Math.max(0,S.load-100)});
+  }
+  if(S.state==='landed'||S.I>=cap()*0.985){
+    add({imax:Math.min(80,S.Imax+20)}); add({gap:8});
+    add({load:Math.max(0,S.load-100)});
+  }
+  if(guideUse()>1){ add({speed:vSafeKmh()}); add({speed:Math.round(vSafeKmh()*0.75/10)*10}); add({speed:0}); add({curve:9000}); }
+  else if(S.latAcc>COMFORT){ add({speed:vComfyKmh()}); add({speed:Math.round(vComfyKmh()*0.75/10)*10}); add({speed:0}); }
+  if(S.type==='P') add({type:'PD',kd:Math.max(600,S.Kd||0)});
+  add({type:'PID',ki:3500}); add({type:'PID',ki:4000}); add({imax:80,type:'PID',ki:3500});
+  if(S.Kp>12000) add({kp:6000});
+  if(S.Ki>2000) add({ki:1200});
+  if(S.Kd<600) add({kd:Math.max(600,(S.Kd||0)+400)});
+  if(Math.abs(rmm()-8)>0.3) add({gap:8});
+  if(S.load>60&&S.type!=='PID') add({type:'PID',ki:3000});
+  if(S.load>60){ add({imax:Math.min(80,S.Imax+20)}); add({load:Math.max(0,S.load-100)}); }
+  // 去重 + 按改动代价升序，逐个仿真，命中第一个稳定解即停
+  const seen={}, uniq=[];
+  C.forEach(p=>{const s=JSON.stringify(p); if(!seen[s]){ seen[s]=1; uniq.push(p); }});
+  uniq.sort((x,y)=>patchCost(x)-patchCost(y));
+  // 两项组合：不少工况需要同时改两个参数（如切 PID + 提 Ki、降速 + 加大半径）
+  const singles=uniq.slice(0,14);
+  for(let i=0;i<singles.length;i++) for(let j=i+1;j<singles.length;j++){
+    const merged=Object.assign({},singles[i],singles[j]);
+    const s=JSON.stringify(merged);
+    if(!seen[s]){ seen[s]=1; uniq.push(merged); }
+  }
+  return uniq.sort((x,y)=>patchCost(x)-patchCost(y));
+}
+/* 把补丁写成用户看得懂的中文动作描述 */
+function patchTip(p){
+  if(!p) return '';
+  const parts=[];
+  if('ctrl' in p && p.ctrl) parts.push(T('打开控制器'));
+  if('gap' in p) parts.push(T('把目标间隙调到')+' '+(+p.gap).toFixed(1)+' mm');
+  if('speed' in p) parts.push(T('把速度降到')+' '+Math.round(p.speed)+' km/h');
+  if('load' in p) parts.push(T('把载客减到')+' '+Math.round(p.load)+' 人');
+  if('imax' in p) parts.push(T('把电流上限调到')+' '+Math.round(p.imax)+' A');
+  if('curve' in p) parts.push(T('把弯道半径加大到')+' '+Math.round(p.curve)+' m');
+  if('type' in p) parts.push(T('把控制器切到')+' '+p.type);
+  if('kp' in p) parts.push('Kp → '+Math.round(p.kp));
+  if('kd' in p) parts.push('Kd → '+Math.round(p.kd));
+  if('ki' in p) parts.push('Ki → '+Math.round(p.ki));
+  return parts.join('、');
+}
+/* 求解：返回 {patch, tip, ok}；供「问题卡说明」与「一键调整」共用，杜绝说一套做一套 */
+function planFix(seedKey){
+  const cands=fixCandidates(seedKey);
+  const lim=Math.min(cands.length,45);
+  for(let i=0;i<lim;i++){
+    if(simStable(cands[i])) return {patch:cands[i], tip:patchTip(cands[i]), ok:true};
+  }
+  return {patch:null, tip:T('回到初始参数重新开始'), ok:false};
+}
 function quickFix(seedKey){
   if(FIX_BUSY) return;
   FIX_BUSY=true;
-  const seed=seedKey||'';                       // 冻结时记录的问题 key
+  const plan=planFix(seedKey||lastResultKey||'');
   if(S.frozen) resumeFromFrozen();
-  PENDING_EVAL=false; evalHold=0;               // 执行期间暂停评估，避免被重新冻结打断
-  let step=0, first=true;
-  const run=()=>{
-    if(FIX_BUSY===false) return;
-    if(step++>=6){ finish(); return; }
-    // 首步用冻结时的问题；之后用实时诊断
-    const dg = (first && seed) ? k(seed,2,{}) : diagnose();
-    first=false;
-    if(dg.key==='ok'||dg.key==='faultOK'||dg.sev===0){
-      finish(); return;
-    }
-    const a=actFor(dg);
-    if(a&&a.ctl){
-      if(a.ctl==='reset'){ doReset(true); }
-      else applyAct(a);
-    } else {
-      // 无直接动作：兜底恢复稳定基线
-      S.fault='none'; S.ctrl=true;
-      if(S.Kp>20000) S.Kp=6000; if(S.Kd<100) S.Kd=300;
-      if(rmm()<6) S.gRef=8*MM;
+  PENDING_EVAL=false; evalHold=0;
+  if(plan.ok){
+    if(Object.keys(plan.patch).length){
+      setPatch(plan.patch);
+      S.g=8*MM; S.v=0; S.integ=0; S.down=false; S.state='settling';
+      oscBuf.length=0;                            // 清掉旧参数下的振荡历史
       syncUI();
     }
-    setTimeout(run,520);
-  };
-  const finish=()=>{
-    FIX_BUSY=false;
-    syncUI();
-    PENDING_EVAL=true; evalHold=0;              // 修完后再触发一次正式评估 → 撒花
-  };
-  say(AUD==='kid'?'浮仔来帮你调好！':'正在一键调整参数…','s-happy',true);
-  run();
+    // 零改动解：参数本来就没问题，保持原样即可，绝不复位
+  } else {
+    doReset(true);                                // 全部候选都无法收敛时才回初始
+  }
+  FIX_BUSY=false;
+  EVAL_DELAY=3.6;                                 // 给足积分收敛时间，判稳由近期窗口即时反映
+  PENDING_EVAL=true; evalHold=0;                  // 收敛后正式评估 → 撒花
+  say(AUD==='kid'?'浮仔来帮你调好！':(AUD==='elder'?'正在帮你调好，稍等一下。':'正在一键调整参数…'),'s-happy',true);
 }
 /* 复原：回到初始参数 */
 function restoreAll(){
@@ -3581,21 +3711,24 @@ function loop(now){
   }
 
   if(!S.paused && !S.dead && !S.frozen){
-    const simDt = S.runOn ? dtr : dtr*0.25;              // 非旅程模式慢放 4× 便于观察
-    const n=Math.min(420,Math.max(1,Math.round(simDt/DT)));
-    let crashed=null;
-    for(let i=0;i<n;i++){ const r=step(DT); if(r){ crashed=r; break; } }
+    const simDt = dtr;                                   // 与评估计时保持一致，不再 4× 慢放
+    const n=Math.min(1200,Math.max(1,Math.round(simDt/DT)));
+    let crashed=null, sample=0;
+    const SAMPLE_EVERY=Math.round(0.016/DT);
+    for(let i=0;i<n;i++){
+      const r=step(DT); if(r){ crashed=r; break; }
+      if(++sample>=SAMPLE_EVERY){ sample=0; const st=judge(); if(S.state!=='contact'&&S.state!=='landed') S.state=st; }
+    }
     S.simT+=n*DT;
     if(crashed){ S.state=crashed; crash(crashed); }
-    else { const st=judge(); if(S.state!=='contact'&&S.state!=='landed') S.state=st; }
     if(frame%3===0){ pushBuf(); }
     updateCurve(dtr);
     guideAlarm(dtr);
     /* 单一调参场景：只在「用户调整后」评估一次结果 —— 稳了撒花，有问题停下告知。
        平时不自动播报，文字不再一直晃。 */
     if(PENDING_EVAL && !S.frozen){
-      evalHold+=dtr;
-      if(evalHold>1.6){ evalHold=0; PENDING_EVAL=false; evaluateAdjustment(); }
+      evalHold+=n*DT;                 // 按实际推进的物理时间计，与帧率/慢放无关
+      if(evalHold>EVAL_DELAY){ evalHold=0; PENDING_EVAL=false; evaluateAdjustment(); }
     }
     if(S.state==='stable'){ steadyFrames=(steadyFrames||0)+1; if(steadyFrames>90) unlock('first'); } else steadyFrames=0;
   }
