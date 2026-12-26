@@ -292,6 +292,98 @@ body.aud-elder .froz{background:#fff;border-width:4px}
   .cvwrap{min-height:300px;flex:0 0 auto}
   header{gap:7px}
 }
+/* Lab layout */
+:root{--bg:#081421;--bg2:#0c1b2c;--card:#102236;--card2:#172e46;--line:#263d55;--tx:#f3f8ff;--dim:#a5bbcf;--cy:#63e6d3;--pu:#58bddd;--fs-sm:13px;--shadow:none}
+#pick{display:block;background:#081421;color:#f3f8ff;padding:0 5vw}
+.landing{width:min(1100px,100%);min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:26px 0 44px}
+.mast,.tools,#legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mast{letter-spacing:2px;color:#71e3d1;font-size:14px}
+.hero{position:relative;overflow:hidden;border-radius:22px;height:clamp(295px,43vh,385px);display:flex;align-items:center;background:#142e48}
+.hero svg,.hero:after{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";background:linear-gradient(90deg,#10283f 5%,#10283ff5 32%,#10283fdd 40%,transparent 68%)}
+.pk-title{position:relative;z-index:1;text-align:left;padding:5%;animation:none}
+.pk-title h1,.logo{background:none;color:inherit}
+.pk-title h1{margin:16px 0;font-size:clamp(30px,4.3vw,56px)}
+.pk-title p{letter-spacing:0;color:#d5e6f7;font-size:16px}
+.landing small{font:600 12px monospace;letter-spacing:2px;color:#75e4d5}
+.pk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pk-card{width:auto;text-align:left;background:#102236;border:1px solid #2b4056;border-radius:18px;color:inherit;padding:25px;font:inherit}
+.pk-card[data-aud=adult]{background:#103338;border-color:#357774}
+.pk-card:hover{transform:translateY(-3px);box-shadow:none;border-color:#71e3d1}
+.pk-card h3{margin:14px 0 7px;font-size:24px}
+.pk-card div{font-size:14px;color:#bdd0e4}
+.pk-card .pk-go{margin-top:23px;padding:0;color:#71e3d1;background:none;box-shadow:none;font-size:15px}
+.logo{border:none;cursor:pointer;padding:6px}
+.seg button.on,.langsw button.on,.btn.cy,[data-b=autofix]{background:var(--cy);color:#062233;box-shadow:none}
+.aud-elder :is(.seg button.on,.langsw button.on,.btn.cy,[data-b=autofix]){color:white}
+:focus-visible{outline:3px solid #eea63f;outline-offset:2px}
+main{gap:16px;padding:16px}
+aside{width:clamp(355px,31vw,480px)}
+aside>.panel{flex:none}
+.tools,.plot{flex:none}
+.plot{padding:10px 14px}
+#legend{justify-content:flex-start;gap:14px;margin-bottom:7px;font-size:var(--fs-sm)}
+#legend strong{margin-right:auto}
+#legend span:nth-child(2){color:#38e8ff}
+#legend span:nth-child(3){color:#ff82ce}
+#legend span:last-child{color:#ffd23f}
+:is(.aud-kid,.aud-elder) #legend span{color:var(--tx)}
+#mini{background:repeating-linear-gradient(0deg,transparent 0 17px,var(--line) 17px 18px);touch-action:pan-y}
+.hud{right:8px;gap:6px}
+.chip{border-radius:9px;box-shadow:none;padding:5px 10px}
+.froz{max-height:96%;overflow:auto}
+#actBtns{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+#actBtns button{flex:auto;padding:9px}
+#ctls{display:grid;gap:8px}
+.aud-adult #ctls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aud-adult .ctl{margin:0;padding:10px 8px;background:var(--bg2);min-width:0}
+.ctl select{color-scheme:dark}
+.ctl option{color:white;background:#102236}
+.ctl input:disabled{opacity:.32;cursor:default}
+.aud-adult .ctl .lab{font-size:13px;white-space:normal}
+.aud-adult .ctl .val{font-size:15px;min-width:0}
+.aud-adult .mascot{width:48px;height:48px}
+.aud-adult .bubble{background:none;border:none;padding:0}
+.aud-adult .bubble:before{display:none}
+.aud-adult .bubble .txt{font-size:14px}
+.aud-adult input[type=range]{background:var(--line)}
+@media(max-width:1000px),(max-height:630px){
+main{flex-direction:column;overflow:auto;padding:10px}
+.stage,aside{width:100%;flex:none;overflow:visible}
+.cvwrap{flex:none;height:clamp(310px,49vh,490px)}
+header{padding:7px;gap:5px}
+.hero svg{width:100%;height:auto;top:auto}
+.hero{align-items:flex-start}
+.hero:after{background:linear-gradient(#10283f 10%,transparent 68%)}
+}
+@media(max-width:720px){
+.pk-row{grid-template-columns:1fr;gap:10px}
+.landing{gap:12px;padding-top:15px}
+.pk-card{padding:16px}
+.pk-card h3{margin:5px 0;font-size:20px}
+.pk-card .pk-go{position:absolute;right:14px;top:0}
+.hero{height:calc(150px + 26vw)}
+.pk-title p{font-size:14px}
+.pk-title h1{margin:6px 0}
+header .spacer{display:none}
+.seg button,.btn,.langsw button{padding:7px 9px}
+.tools{gap:5px}
+.hud{left:6px;top:6px;gap:4px}
+.chip,body.aud-elder .chip{font-size:12px;padding:4px 6px}
+#legend{gap:8px;font-size:12px}
+.plot{padding:8px}
+.aud-adult .ctl .row{flex-wrap:wrap}
+.aud-adult .ctl{padding:8px 5px}
+.froz{padding:12px}
+}
+@media(max-width:355px){.aud-adult #ctls{grid-template-columns:1fr}}
+
+#toasts{pointer-events:none}
+:is(.aud-kid,.aud-elder) #legend span:nth-child(2){color:#0f7a3d}
+:is(.aud-kid,.aud-elder) #legend span:nth-child(3){color:#0072a8}
+:is(.aud-kid,.aud-elder) #legend span:last-child{color:#c1121f}
+#app:not(.on){visibility:hidden}
+@media(max-width:720px){header{justify-content:space-between}#segAud{order:3}header .logo{font-size:16px}header .btn{font-size:13px}#toasts .toast:not(:last-child){display:none}}
 </style>
 </head>
 <body>
@@ -422,7 +514,7 @@ const I18N = {
   "<p>6. 车掉下来或被吸住时，画面会停下来 —— 看完「为什么会这样」，点「知道了，继续」就又能飞啦。</p>": "<p>6. When it falls or sticks, the view freezes — read \"Why?\", click \"Got it, continue\" and it flies again.</p>",
   "② Kp 拉到 30000 → 振荡 → 加 Kd 收敛；③ 600 km/h 高速抖振 → 加 Kd 或降速；": "② Kp to 30000 → oscillate → add Kd to settle; ③ 600 km/h chatter → add Kd or slow down;",
   "这就是处置成功的定义 —— 不是消除故障源，而是让被控量回到允许范围。工程上大量处置都是\"补偿\"而非\"根治\"。": "Success means not removing the fault but bringing the variable back in range. Most engineering responses \"compensate\", not \"cure\".",
-  "磁浮最厉害的一招：能转很小的弯。把「弯道有多急」调到 900 以下，「开多快」降到 150 以下，稳住 3 秒": "Maglev's signature: tight turns. Set \"How sharp the bend\" under 900 and \"How fast\" under 150, hold 3 s",
+  "磁浮最厉害的一招：能转很小的弯。把「弯道有多急」调到 900 以下，「开多快」降到 50，稳住 3 秒": "Maglev's signature: tight turns. Set \"How sharp the bend\" under 900 and \"How fast\" under 150, hold 3 s",
   "本装置的弯道模型只保留\"侧向加速度 → 导向力占用\"这一条主线，未建模超高、缓和曲线与气动侧向力。</div>": "The curve model keeps only \"lateral a → guidance usage\"; superelevation, transition curves and aero forces aren't modeled.</div>",
   "<p><b>核心实验：</b>① 加载 180 人，观察 PD 的稳态误差 → 切 PID 看误差被积分吃掉；": "<p><b>Core labs:</b> ① add 180 people, watch PD's error → switch to PID and see the integral eat it;",
   "<br><b>怎么办：</b>点「知道了，继续」，车会重新浮起来，高度会自动设为 8 毫米左右，这是最稳的。": "<br><b>What to do:</b> click \"Got it, continue\"; it re-lifts with height auto-set near 8 mm, most stable.",
@@ -470,7 +562,7 @@ const I18N = {
   "<div class=\"fact\"><h5>🔌 冷知识：磁浮没有受电弓</h5><p>": "<div class=\"fact\"><h5>🔌 Fun fact: no pantograph</h5><p>",
   "<p>2. 高度太低会被磁铁\"吸住\"，太高会掉下来 —— 找找看哪个高度最稳。</p>": "<p>2. Too low and it \"sticks\"; too high and it falls — find the most stable height.</p>",
   "降额削的是「出力上限」，与失压（削基准电流）不同：轻载时几乎无感，重载时直接托不住。": "Derating cuts the ceiling (unlike sag, which cuts base current): unnoticeable at light load, can't hold at heavy load.",
-  "a = v²/R ≈ 2.3 m/s²：降速或把半径调大，导向力上限约 15% 车重": "a = v²/R ≈ 2.3 m/s²: slow down or increase radius; guidance cap ≈ 15% weight",
+  "a = v²/R ≈ 2.3 m/s²：把半径调到 4800 m，导向力上限约 15% 车重": "a = v²/R ≈ 2.3 m/s²: slow down or increase radius; guidance cap ≈ 15% weight",
   "<p>2. 您只需要用右边四个大滑块：高度、车上有多少人、开多快、弯道半径。</p>": "<p>2. Just use the four big sliders: height, people, speed, curve radius.</p>",
   "<span style=\"color:var(--dim)\">测试中…</span>": "<span style=\"color:var(--dim)\">Testing…</span>",
   "a = v²/R —— 把速度降到 √(0.8×800) ≈ 90 km/h 以下": "a = v²/R — drop speed below √(0.8×800) ≈ 90 km/h",
@@ -493,7 +585,7 @@ const I18N = {
   "现在是 P 控制，微分项根本没接进闭环 —— 先切到 PD，Kd 才会起作用": "It's P control; the derivative isn't in the loop — switch to PD for Kd to work",
   "车越重，需要的磁力越大；控制器按\"标准重量\"给磁力，多出来的重量它就补不上。": "Heavier train needs more force; the controller uses \"standard weight\" and can't cover the extra.",
   "<br><b style=\"color:var(--ye)\">引导：</b>": "<br><b style=\"color:var(--ye)\">Guidance:</b> ",
-  "磁浮能转很小的弯。把弯道半径调到 900 米以下，速度放慢一点，稳住 3 秒": "Maglev takes tight bends. Set radius under 900 m, slow down, hold 3 s",
+  "磁浮能转很小的弯。把弯道半径调到 900 米以下，速度调到 50，稳住 3 秒": "Maglev takes tight bends. Set radius under 900 m, slow down, hold 3 s",
   "<div class=\"kv\"><span>当前人群版本</span><b>": "<div class=\"kv\"><span>Audience</span><b>",
   "<div class=\"kv\"><span>参数空间覆盖</span><b>": "<div class=\"kv\"><span>Param coverage</span><b>",
   "<div class=\"kv\"><span>查看讲解次数</span><b>": "<div class=\"kv\"><span>Tips viewed</span><b>",
@@ -544,7 +636,7 @@ const I18N = {
   "看完再点「知道了，继续」—— 只有你点了，仿真才会恢复。</p>": "then click \"Got it, continue\" — the sim resumes only after you click.</p>",
   " mm（静止时约 0，600 km/h 约 0.86 mm）。": " mm (~0 at rest, ~0.86 mm at 600 km/h).",
   "🏁 全部步骤完成！列车安全到站，您已经懂了磁浮是怎么浮起来的。": "🏁 All steps done! Train arrived safely — you now know how maglev floats.",
-  "R = 3000 m 弯道，300 km/h 且不触发导向饱和": "R = 3000 m curve at 300 km/h without guidance saturation",
+  "保持 300 km/h，增大弯道半径，避免导向饱和": "R = 3000 m curve at 300 km/h without guidance saturation",
   "磁铁离得越近力气越大。车贴到轨道上就吸住了，所以要留一点距离。": "Closer is stronger. Touch the track and it sticks, so keep a small gap.",
   "8 mm 间隙放大 8–10 倍；20 ms 动态慢放 4 倍": "8 mm gap magnified 8–10×; 20 ms dynamics slowed 4×",
   "④ 关闭控制器 → 96 ms 内落轨（EMS 本质不稳定）；": "④ controller off → lands in 96 ms (EMS is unstable);",
@@ -587,7 +679,7 @@ const I18N = {
   "离得太近，磁力会突然变得超级大，一下子就把车吸住了。": "Too close, and force spikes, snapping it to the track.",
   "重新开启控制器：闭环才是 EMS 能悬浮的唯一原因。": "Turn the controller back on: closed loop is why EMS levitates.",
   "分区失压：控制器基准电流被压到正常的 72%，间隙 ": "Voltage sag: base current cut to 72%, gap ",
-  "载客 180 人以上并保持稳定（PD 会留稳态误差）": "180+ passengers and stay stable (PD leaves an error)",
+  "载客 180 人，切换到 PID 并将 Ki 调至 4000": "180+ passengers and stay stable (PD leaves an error)",
   "列车离轨道太近，磁铁的力气突然变得很大，把车吸住了。": "Too close, magnet got very strong and stuck it.",
   "儿童 4 个控件 → 成人 9 个 → 乐龄 3 个": "Kids 4 controls → Adults 9 → Seniors 3",
   "讲解卡片固定\"观察/机制/引导\"三段；成人版才给公式": "Coach card in three parts \"Observe/Mechanism/Guidance\"; formulas only for adults",
@@ -644,7 +736,7 @@ const I18N = {
   "间隙窗口收窄到 6–9 mm，保持 4 秒": "Gap window narrows to 6–9 mm; hold 4 s",
   "隧道里空间小，高度保持在 6 到 9 毫米": "Tight tunnel; keep height 6–9 mm",
   "🏁 全部完成！你已经让列车安全跑完一趟了。": "🏁 All done! You made a safe trip.",
-  "点「制造振荡」，然后 Kd 加到 700+": "Click \"Create oscillation\", then Kd to 700+",
+  "点「制造振荡」，切回 PD，再将 Kd 调至 700": "Click \"Create oscillation\", then Kd to 700+",
   "已重新起浮：间隙回到 8 mm，继续实验。": "Re-lifted: gap back to 8 mm, continuing.",
   "350 km/h，困难地段约 5500 m": "350 km/h, ~5500 m on hard sections",
   "控制器按标称质量估电流，载重会留稳态误差": "The controller estimates current by nominal mass, so load leaves a steady-state error",
@@ -696,7 +788,7 @@ const I18N = {
   "磁力还在慢慢补上缺口，需要一点时间。": "The magnet is slowly filling the gap; needs a moment.",
   "弯道的甩力有点大，乘客会觉得不舒服。": "The fling force is strong; passengers feel uncomfortable.",
   "磁铁的力气刚好托住列车，它就浮起来了": "Magnet strength exactly holds it, so it floats",
-  "风会把车吹得晃起来，把速度调小就稳了": "Wind shakes it; lower speed to settle",
+  "风会把车吹得晃起来，把速度调到 40 试试": "Wind shakes it; lower speed to settle",
   "想怎么玩就怎么玩，浮仔会一直陪着你。": "Play however you like; Flo stays with you.",
   "直接操纵 (Shneiderman)": "Direct manipulation (Shneiderman)",
   "事故发生后先停下来解释，再让用户继续": "Stop and explain after an incident before continuing",
@@ -730,7 +822,7 @@ const I18N = {
   "把「列车开多快」调小，车就不晃了": "Reduce \"Running speed\" and the shaking stops",
   "磁力被限制了上限，力气使不出来。": "The magnet is capped, can't produce enough force.",
   "磁力已经开到最大了，还是托不住。": "Magnet maxed out, still can't hold.",
-  "把速度调小一些，晃动会明显减小。": "Reduce speed a bit and shaking eases.",
+  "把速度调到 40，晃动会明显减小。": "Reduce speed a bit and shaking eases.",
   " 以下，或者把弯道半径调大一些。": " or increase the radius a bit.",
   "太棒了！小飞车稳稳地浮着，间隙 ": "Great! Floating steady, gap ",
   "✅ 处置有效：系统已回到稳定区。": "✅ Worked: system back in the stable zone.",
@@ -759,7 +851,7 @@ const I18N = {
   "这个弯有点急，列车被甩得厉害。": "This bend is sharp; the train is flung about.",
   "列车正在慢慢调整到设定的高度。": "The train is slowly adjusting to the set height.",
   "全部步骤都完成啦，您做得很好！": "All steps done — well done!",
-  "拖动列车或滑块，注意电流会上升": "Drag train or slider; current rises",
+  "拖动列车或滑块，观察电流如何变化": "Drag train or slider; current rises",
   "目标设 8 mm，限速 120": "Target 8 mm, limit 120",
   "支撑轮收起，重新起浮。继续跑！": "Support wheels retract, lifting off. Keep going!",
   "</b> m · 侧向 <b>": "</b> m · Lateral <b>",
@@ -787,7 +879,7 @@ const I18N = {
   "<br><b>机制：</b>": "<br><b>Mechanism:</b> ",
   "🎉 做到啦！车稳稳地浮着了。": "🎉 Did it! Floating steady.",
   "✅ 很好，列车现在稳稳浮着。": "✅ Good, floating steady now.",
-  "施加扰动后 3 秒内恢复稳定": "Recover within 3 s of a disturbance",
+  "施加扰动后恢复稳定，连续保持 3 秒": "Recover within 3 s of a disturbance",
   "列车重新浮起来了，我们继续。": "Train is floating again; let's continue.",
   "想办法让列车重新稳稳浮起来！": "Find a way to make it float steady again!",
   "把抽象公式变成身体能感知的量": "Turn abstract formulas into bodily perceptible quantities",
@@ -1248,7 +1340,8 @@ const I18N = {
   "撑": "hold up",
   "抱": "hug",
 };
-const I18N_KEYS = Object.keys(I18N); // sorted by length desc
+Object.assign(I18N,{'调节电流与间隙，观察列车如何保持悬浮。':'Explore how current and gap keep the train afloat.','带小动物上车，挑战弯道和隧道。':'Carry animals through bends and tunnels.','调试 PID 参数，模拟故障与载荷变化。':'Tune PID, simulate faults and loads.','大字显示，跟着提示逐步操作。':'Large text and step-by-step guidance.','自由实验':'Sandbox','分步体验':'Guided','旅程挑战':'Journey','关卡挑战':'Missions','暂停':'Pause','继续':'Resume','开始玩':'Play','进入实验':'Enter lab','慢慢体验':'Start'});
+const I18N_KEYS = Object.keys(I18N).sort((a,b)=>b.length-a.length); // sorted by length desc
 /* ---- 语言状态：独立于人群，正交轴 ---- */
 var LANG = (function(){
   try{ var v = window.localStorage.getItem('mlab_lang'); return (v==='en-US')?'en-US':'zh-CN'; }
@@ -1312,7 +1405,7 @@ function applyLangStatic(){
   }
   // 静态区域：选人封面、顶栏、四个 panel 标题、五个弹层 h3 与关闭按钮、讲解按钮
   collect(document.getElementById('pick'));
-  collect(document.querySelector('header'));
+  collect(document.querySelector('header')); collect(document.getElementById('legend'));collect(document.getElementById('segMode'));
   document.querySelectorAll('aside .panel > h4').forEach(collect);
   document.querySelectorAll('.modal .mbox > h3, .modal .mbox > .mclose').forEach(collect);
   collect(document.getElementById('askBtns'));
@@ -1332,79 +1425,62 @@ function translateAll(){
 </script>
 <!-- ═════════ 选人封面 ═════════ -->
 <div id="pick">
-  <div class="pk-title">
-    <h1>磁浮悬浮实验室</h1>
-    <p>选一个属于你的版本 · 同一套真实的磁浮物理</p>
-    <p id="jsok" style="margin-top:4px;font-size:12px;font-weight:800;color:#ff6b6b">⚠ 脚本未加载</p>
-    <p style="margin-top:10px"><span class="langsw" id="langSwCover"></span></p>
-    <noscript><p style="margin-top:4px;font-size:13px;font-weight:800;color:#ff6b6b">
-      ⚠ JavaScript 被禁用或未执行 —— 请改用系统浏览器直接打开本文件（双击文件即可）</p></noscript>
-  </div>
-  <div class="pk-row">
-    <div class="pk-card" data-aud="kid">
-      <span class="pk-emo">🧒</span>
-      <h3>儿童版</h3>
-      <div class="sub">磁力魔法 · 边玩边懂</div>
-      <ul>
-        <li>把列车当成"被磁铁吸住的小飞车"，只用拖一拖就能玩</li>
-        <li>没有难懂的名词，浮仔全程陪着你说话</li>
-        <li>收集星星贴纸，送小动物们安全到站</li>
-        <li>操作超大颗，摔了也不怕，立刻重新起飞</li>
-      </ul>
-      <span class="pk-go">开始玩 →</span>
-    </div>
-    <div class="pk-card" data-aud="adult">
-      <span class="pk-emo">🎓</span>
-      <h3>成人版</h3>
-      <div class="sub">PD / PID 参数整定 · 故障处置</div>
-      <ul>
-        <li>完整控制参数：Kp / Kd / Ki、控制器类型、车型</li>
-        <li>八类故障注入，AI 陪练随机出题并判分</li>
-        <li>讲解讲机制：稳态误差、抖振、积分环节</li>
-        <li>闯关 / 无尽旅程 / 自由沙盒三种模式</li>
-      </ul>
-      <span class="pk-go">进入实验 →</span>
-    </div>
-    <div class="pk-card" data-aud="elder">
-      <span class="pk-emo">🧓</span>
-      <h3>乐龄版</h3>
-      <div class="sub">大字大按钮 · 一步一步慢慢来</div>
-      <ul>
-        <li>字号最大、对比最强，按钮大到不会点错</li>
-        <li>一次只让你做一件事，做完再下一步</li>
-        <li>不用专业词，全程有"下一步"带着走</li>
-        <li>没有倒计时，不着急，随时可以重来</li>
-      </ul>
-      <span class="pk-go">慢慢体验 →</span>
-    </div>
-  </div>
-  <div class="pk-tip">三个版本背后跑的是同一套经过数值标定的悬浮动力学模型（吸力 F=k(I/g)²、PD/PID 闭环、轨道不平顺激励），
-    变的是呈现方式、操作粒度与引导策略 —— 这本身就是交互设计里"用户多样性"的一次实验。</div>
-</div>
 
+<div class="landing">
+<div class="mast"><strong>◈　MAGLEV　/　LAB</strong><span class="langsw" id="langSwCover"></span></div>
+<div class="hero">
+<svg viewBox="0 0 1100 340" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#86cce5"/><stop offset=".78" stop-color="#ffdfb9"/></linearGradient>
+<linearGradient id="shell" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".53" stop-color="#e8f3ff"/><stop offset="1" stop-color="#7596b5"/></linearGradient>
+<pattern id="windows" width="42" height="24" patternUnits="userSpaceOnUse"><rect x="2" width="36" height="19" rx="4" fill="#21486a"/></pattern>
+</defs>
+<path fill="url(#dawn)" d="M0 0H1100V340H0Z"/>
+<circle cx="911" cy="120" r="68" fill="#fff3cf"/>
+<path fill="#8facba" d="M0 207L500 163 639 119 700 146 799 83 929 175 1060 93 1100 111V340H0"/>
+<path fill="#507995" d="M0 300L571 185 659 216 780 163 896 204 1100 140V340H0"/>
+<path fill="#2b516c" d="M0 302L600 226 799 262 1100 189V340H0"/>
+<g transform="translate(365 150) rotate(-5)">
+<path fill="#16344d" d="M-390 126H800V148H600L567 166V270H540V166L507 148H200L167 166V270H140V166L107 148H-390Z"/>
+<path stroke="#54eadb" stroke-width="4" d="M-390 124H800"/>
+<path fill="url(#shell)" d="M-400 10H465Q524 10 578 38L664 84Q696 109 627 112H-400Z"/>
+<path fill="#0d2e48" d="M-400 36H440Q486 36 530 66H-400ZM503 20Q550 24 622 62H569Z"/>
+<rect x="-400" y="44" width="850" height="22" fill="url(#windows)"/>
+<path stroke="#009eab" stroke-width="7" d="M-400 83H490Q557 83 620 106" fill="none"/>
+<path fill="#173b57" d="M-400 101H557L599 112H-400Z"/>
+<path stroke="#6f8b9b" stroke-width="3" d="M78 10V110M99 10V110M357 17V101M390 17V101"/>
+<path stroke="white" stroke-width="5" d="M605 79L648 88"/>
+</g></svg>
+<div class="pk-title"><small>01　/　EMS SIMULATOR</small><h1>磁浮悬浮实验室</h1>
+<p>调节电流与间隙，观察列车如何保持悬浮。</p><noscript>请开启 JavaScript</noscript></div>
+</div>
+<div class="pk-row">
+<button class="pk-card" data-aud="kid"><small>01　/　PLAY</small><h3>儿童版</h3><div>带小动物上车，挑战弯道和隧道。</div><span class="pk-go">开始玩　↗</span></button><button class="pk-card" data-aud="adult"><small>02　/　LAB</small><h3>成人版</h3><div>调试 PID 参数，模拟故障与载荷变化。</div><span class="pk-go">进入实验　↗</span></button><button class="pk-card" data-aud="elder"><small>03　/　GUIDE</small><h3>乐龄版</h3><div>大字显示，跟着提示逐步操作。</div><span class="pk-go">慢慢体验　↗</span></button>
+</div></div></div>
 <!-- ═════════ 主应用 ═════════ -->
 <div id="app">
   <header>
-    <div class="logo">磁浮悬浮实验室</div>
+    <button class="logo" onclick="goHome()">◈　磁浮悬浮实验室</button>
     <div class="seg" id="segAud">
       <button data-aud="kid">🧒 儿童</button>
       <button data-aud="adult" class="on">🎓 成人</button>
       <button data-aud="elder">🧓 乐龄</button>
     </div>
-    <div class="spacer"></div>
+    <div class="spacer"></div><button class="btn" onclick="openData()">实验数据</button>
     <span class="langsw" id="langSwTop"></span>
     <button class="btn" id="bSound">🔇 音效</button>
   </header>
 
   <main>
     <div class="stage">
+<div class="tools"><div class="seg" id="segMode"></div><button class="btn" id="bFreeze" onclick="toggleFreeze()">暂停</button></div>
       <div class="cvwrap" id="cvwrap">
         <canvas id="cv"></canvas>
         <div class="hud" id="hud"></div>
       </div>
       <div class="mission" id="mission" style="display:none"></div>
+      <div class="panel plot"><div id="legend"><strong>实时曲线</strong><span>━ 间隙 (mm)</span><span>━ 电流 (A)</span><span>┄ 目标 (mm)</span></div><canvas id="mini"></canvas></div>
     </div>
-
     <aside>
       <div class="panel">
         <div class="coach">
@@ -1420,13 +1496,7 @@ function translateAll(){
 
       <div class="panel">
         <h4><span class="dot"></span>控制台</h4>
-        <div id="ctls"></div>
-        <div class="btns" id="actBtns"></div>
-      </div>
-
-      <div class="panel">
-        <h4><span class="dot"></span>实时曲线</h4>
-        <canvas id="mini"></canvas>
+        <div class="btns" id="actBtns"></div><div id="ctls"></div>
       </div>
 
       <div class="panel">
@@ -1545,7 +1615,7 @@ function step(dt){
   if(S.gust) dist += S.m*S.gust*(0.35+S.speed/280)*Math.sin(2*Math.PI*1.6*S.t);
   /* 弯道：侧向导向力与悬浮耦合，半径越小扰动越明显（幅值小幅、频率低） */
   if(S.curve<3000 && S.speed>0)
-    dist += S.m*1.1*(1-S.curve/3000)*Math.sin(2*Math.PI*0.7*S.t);
+    dist += S.m*1.1*Math.min(1,S.speed/100)*(1-S.curve/3000)*Math.sin(2*Math.PI*0.7*S.t);
   S.dist=dist;
   S.v += ((S.m*G - F(S.g,S.I) + dist)/S.m)*dt;
   S.g += S.v*dt; S.t += dt;
@@ -1598,7 +1668,7 @@ function toast(t1,t2,kind){
   const d=document.createElement('div');
   d.className='toast '+(kind||'');
   d.innerHTML='<div class="t1">'+t1+'</div>'+(t2?'<div class="t2">'+t2+'</div>':'');
-  box.appendChild(d);
+  while(box.childElementCount>=2)box.firstElementChild.remove(); box.appendChild(d);
   setTimeout(()=>{ d.style.transition='opacity .4s,transform .4s'; d.style.opacity='0'; d.style.transform='translateX(60px)';
     setTimeout(()=>d.remove(),420); }, 3400);
 }
@@ -1671,7 +1741,7 @@ const CTLS={
     get:()=>S.Ki, set:v=>{ S.Ki=v; }, fmt:v=>Math.round(v) },
   type:{ sel:['P','PD','PID'], lab:{kid:'',adult:'控制器',elder:''},
     sub:{kid:'',adult:'P 无阻尼 / PD 常用 / PID 消除稳态误差',elder:''},
-    get:()=>S.type, set:v=>{ S.type=v; }, fmt:v=>v },
+    get:()=>S.type, set:v=>{ S.type=v; S.integ=0; }, fmt:v=>v },
   fault:{ sel:['none','volt','derate','sensor'], selLab:{none:'正常',volt:'分区失压',derate:'电磁铁降额',sensor:'传感器漂移'},
     lab:{kid:'',adult:'故障注入',elder:''}, sub:{kid:'',adult:'人为制造异常，观察系统响应',elder:''},
     get:()=>S.fault, set:v=>{ S.fault=v; }, fmt:v=>v }
@@ -1684,7 +1754,7 @@ const BTNS={
   poke:{ lab:{kid:'戳一下 🚀',adult:'施加扰动',elder:''}, fn:()=>{ S.v+=0.10; logOp('施加扰动'); hotSay('poke'); } },
   pokeSoft:{ lab:{kid:'',adult:'',elder:'轻轻碰一下'}, fn:()=>{ S.v+=0.05; logOp('轻轻碰一下'); hotSay('poke'); } },
   ctrl:{ lab:()=> S.ctrl?'关闭控制器':'开启控制器', fn:()=>{ S.ctrl=!S.ctrl; logOp('控制器 → '+(S.ctrl?'开':'关')); hotSay('ctrl'); } },
-  chaos:{ lab:{kid:'',adult:'制造振荡',elder:''}, fn:()=>{ S.Kp=32000;S.Kd=30;S.type='P';S.v+=0.10; syncUI(); logOp('制造振荡'); hotSay('chaos'); } },
+  chaos:{ lab:{kid:'',adult:'制造振荡',elder:''}, fn:()=>{ S.Kp=12000;S.Kd=0;S.type='P';S.v+=0.10; syncUI(); logOp('制造振荡'); hotSay('chaos'); } },
   autofix:{ lab:{kid:'✨ 帮我调好',adult:'✨ 一键调整',elder:'✨ 帮我调好'}, fn:()=>quickFix() },
   restore:{ lab:{kid:'🔄 重新开始',adult:'🔄 复原',elder:'🔄 重新开始'}, fn:()=>restoreAll() },
   reset:{ lab:{kid:'重新开始 🔄',adult:'复位',elder:'重新开始'}, fn:()=>doReset(true) },
@@ -1772,11 +1842,12 @@ function drawMascot(){
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 const minic=document.getElementById('mini'), mctx=minic.getContext('2d');
 let W=980,H=440,DPR=1;
-const PX=()=> AUD==='kid'?10.5 : (AUD==='elder'?9.5:8.2);   // px per mm：间隙放大倍率
+const trainScale=()=>Math.min(1,W/730,H/435);
+const PX=()=> trainScale()*(AUD==='kid'?10.5 : (AUD==='elder'?9.5:8.2));   // px per mm：间隙放大倍率
 let shakeT=0, flashT=0, flashCol='#ff4d6d';
 let parts=[], stars=[], clouds=[], hills=null;
 let camX=0, skyPhase=0;
-const bufG=[], bufI=[];
+const bufG=[], bufI=[], bufTarget=[];
 
 function fitCanvas(){
   const wrap=document.getElementById('cvwrap');
@@ -1843,8 +1914,9 @@ function drawSky(){
     }); ctx.restore();
     const sunY=H*0.20+Math.sin(skyPhase*.06)*H*0.05;
     const sg=ctx.createRadialGradient(W*0.82,sunY,4,W*0.82,sunY,90);
-    sg.addColorStop(0,'rgba(255,200,120,.85)'); sg.addColorStop(1,'rgba(255,120,180,0)');
+    sg.addColorStop(0,'rgba(255,211,165,.65)'); sg.addColorStop(1,'rgba(255,120,180,0)');
     ctx.fillStyle=sg; ctx.beginPath(); ctx.arc(W*0.82,sunY,90,0,6.283); ctx.fill();
+    ctx.fillStyle='#ffe0b5';ctx.beginPath();ctx.arc(W*.82,sunY,Math.min(32,H*.056),0,Math.PI*2);ctx.fill();
   }
   if(kid){
     // 彩虹
@@ -2135,17 +2207,19 @@ function drawForce(cx,by,gapPx){
   const elder=AUD==='elder', kid=AUD==='kid';
   const Fg=S.m*G, Fe=F(S.g,S.I);
   const sc=Math.min(95, 95*Math.max(Fg,Fe)/(S.m*G*1.6));
-  const hUp=Math.max(9,sc*(Fe/Fg)), hDn=Math.max(9,sc*(Fg/Fg));
+  const hUp=Math.min(115,Math.max(9,sc*(Fe/Fg))), hDn=Math.max(9,sc*(Fg/Fg));
   const yTop=by-gapPx-14;
   // 吸力（上）
   arrow(cx-56, yTop, cx-56, yTop-hUp, kid?'#ff5fa8':(elder?'#0072a8':'#38e8ff'), 'Fe');
   // 重力（下）
   arrow(cx+56, by+16, cx+56, by+16+hDn, kid?'#8b5cf6':(elder?'#a8005a':'#ff4fd8'), 'G');
   if(!kid){
+    ctx.save();ctx.textAlign='center';ctx.fillStyle='#0c1b2c';
+    roundRect(cx-91,yTop-hUp-23,70,20,5);ctx.fill();
     ctx.font=(elder?'bold 15px':'bold 11px')+' system-ui'; ctx.textAlign='center';
-    ctx.fillStyle=elder?'#101418':'#e9f0ff';
-    ctx.fillText((Fe/1000).toFixed(0)+' kN', cx-56, yTop-hUp-6);
-    ctx.fillText((Fg/1000).toFixed(0)+' kN', cx+56, by+16+hDn+15);
+    ctx.fillStyle='#f3f8ff';
+    ctx.fillText((Fe/1000).toFixed(0)+' kN', cx-56, yTop-hUp-8);
+    ctx.fillText((Fg/1000).toFixed(0)+' kN', cx+56, by+16+hDn+15);ctx.restore();
   }
 }
 function arrow(x,y0,y1x,y1,col,lab){
@@ -2182,12 +2256,15 @@ function draw(dt){
 
   drawSky();
   drawHills();
-  drawClouds(dt);
+  if(AUD==='kid')drawClouds(dt);
   drawTrack(gy);
 
   // 悬浮辉光 + 磁场
-  drawGlow(cx,gy,gapPx);
-  drawField(cx,gy,gapPx);
+  const scale=trainScale();
+  ctx.save();ctx.translate(cx,gy);ctx.scale(scale,scale);ctx.translate(-cx,-gy);
+  const visualGap=gapPx/scale;
+  drawGlow(cx,gy,visualGap);
+  drawField(cx,gy,visualGap);
 
   // 车体
   if(S.down){
@@ -2200,27 +2277,27 @@ function draw(dt){
       ctx.fillStyle=elder?'#4a5460':'#8fa2c4';
     });
   } else {
-    drawTrain(cx,by,trainW,trainH);
+    drawTrain(cx,gy-visualGap,trainW,trainH);
   }
-  drawForce(cx,gy,gapPx);
+  drawForce(cx,gy,visualGap);ctx.restore();
   drawSpeedLines();
   drawTunnel(gy);
   drawP();
   stepConfetti(dt); drawConfetti();
-  drawCurveMap(gy);
+  if(W>535&&H>340)drawCurveMap(gy);
 
   // 间隙标注
-  if(!elder||true){
+  if(W>535){
     ctx.strokeStyle= kid?'#3a2a1e':'#ffd23f'; ctx.lineWidth=2;
     ctx.setLineDash([4,4]);
-    ctx.beginPath(); ctx.moveTo(cx+250,gy); ctx.lineTo(cx+250,gy-gapPx); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+250*scale,gy); ctx.lineTo(cx+250*scale,gy-gapPx); ctx.stroke();
     ctx.setLineDash([]);
     ctx.font='bold '+(kid?18:(elder?21:15))+'px system-ui';
     ctx.fillStyle= kid?'#3a2a1e':'#ffd23f'; ctx.textAlign='left';
-    ctx.fillText(gmm().toFixed(2)+' mm', cx+262, gy-gapPx/2+5);
+    ctx.fillText(gmm().toFixed(2)+' mm', cx+250*scale+6, gy-gapPx/2+5);
   }
   // 儿童：收集星星
-  if(kid&&S.state==='stable'){
+  if(kid&&W>550&&S.state==='stable'){
     const n=Math.min(5,Math.floor(S.combo/2)+1);
     ctx.font='24px serif'; ctx.textAlign='center';
     for(let i=0;i<n;i++) ctx.fillText('⭐', cx-120+i*54, gy-gapPx-trainH-16-Math.sin(S.t*3+i)*5);
@@ -2234,28 +2311,32 @@ function draw(dt){
 }
 /* ── 迷你曲线 ── */
 function pushBuf(){
-  bufG.push(gmm()); bufI.push(S.I);
-  if(bufG.length>260){ bufG.shift(); bufI.shift(); }
+  bufG.push(gmm()); bufI.push(S.I); bufTarget.push(rmm());
+  if(bufG.length>201){bufG.shift();bufI.shift();bufTarget.shift();}
 }
 function drawMini(){
-  const w=minic.clientWidth, h=74;
+  const w=minic.clientWidth, h=74, light=AUD!=='adult';
   mctx.clearRect(0,0,w,h);
-  if(bufG.length<2) return;
-  const elder=AUD==='elder';
-  // 电流
-  mctx.strokeStyle=elder?'rgba(0,114,168,.55)':'rgba(255,79,216,.75)'; mctx.lineWidth=elder?2.5:1.6;
-  mctx.beginPath();
-  bufI.forEach((v,i)=>{ const x=i/(bufI.length-1)*w, y=h-4-(v/80)*(h-10);
-    i?mctx.lineTo(x,y):mctx.moveTo(x,y); }); mctx.stroke();
-  // 间隙
-  mctx.strokeStyle=elder?'#0f7a3d':'#38e8ff'; mctx.lineWidth=elder?3:2;
-  mctx.beginPath();
-  bufG.forEach((v,i)=>{ const x=i/(bufG.length-1)*w, y=h-4-(v/18)*(h-10);
-    i?mctx.lineTo(x,y):mctx.moveTo(x,y); }); mctx.stroke();
-  // 目标线
-  const ty=h-4-(rmm()/18)*(h-10);
-  mctx.strokeStyle=elder?'#c1121f':'rgba(255,210,63,.75)'; mctx.setLineDash([5,4]); mctx.lineWidth=elder?2.5:1.4;
-  mctx.beginPath(); mctx.moveTo(0,ty); mctx.lineTo(w,ty); mctx.stroke(); mctx.setLineDash([]);
+  const left=25,span=w-50;
+  mctx.font='11px system-ui';mctx.fillStyle=light?'#38495b':'#a5bbcf';
+  mctx.textAlign='center';
+  for(let i=0;i<=2;i++){
+    mctx.fillText(String(24-i*12),12,12+24*i);
+    mctx.fillText(String(80-i*40),w-12,12+24*i);
+    mctx.fillText(['−10 s','−5 s','0 s'][i],left+span*i/2,72);
+  }
+  function line(values,max,color,dash=[]){
+    mctx.beginPath();mctx.strokeStyle=color;mctx.lineWidth=1.8;mctx.setLineDash(dash);
+    values.forEach((v,i)=>{
+      const x=left+span*(1-(values.length-1-i)/200),y=56-v/max*48;
+      i?mctx.lineTo(x,y):mctx.moveTo(x,y);
+    });
+    mctx.stroke();
+  }
+  line(bufI,80,light?'#0072a8':'#ff82ce');
+  line(bufG,24,light?'#0f7a3d':'#38e8ff');
+  line(bufTarget,24,light?'#c1121f':'#ffd23f',[5,4]);
+  mctx.setLineDash([]);
 }
 /* ═════════════ 8. 诊断引擎：引导准确性的根 ═════════════
    每一步都由「实时状态 → 诊断 → 可执行动作 → 控件高亮 → 效果验证」驱动，
@@ -2631,7 +2712,8 @@ function drawConfetti(){
 /* 评估一次调参结果 */
 function evaluateAdjustment(){
   EVAL_DELAY=1.8;
-  if(S.frozen||S.down||FIX_BUSY) return;   // 一键调整执行中不评估，避免被重新冻结打断
+  if(S.frozen||S.down||FIX_BUSY) return;
+  if(S.mode!=='sandbox')return;   // 一键调整执行中不评估，避免被重新冻结打断
   const dg=diagnose();
   if(dg.key==='ok'||dg.key==='faultOK'||dg.sev===0){
     // 稳了：撒花 + 一句简短正向话（只在这一次调整后说）
@@ -2836,6 +2918,8 @@ function quickFix(seedKey){
 }
 /* 复原：回到初始参数 */
 function restoreAll(){
+  if(S.mode==='quest')return resetQuest();
+  if(S.mode!=='sandbox')return setMode(S.mode);
   doReset(true);
   lastResultKey='';
   say(AUD==='kid'?'全部回到一开始啦，重新试试！':(AUD==='elder'?'已恢复到初始状态，慢慢来。':'已复原到初始参数，可以重新开始调整。'),'s-happy',true);
@@ -2865,6 +2949,7 @@ function askHow(){
   renderAct(dg,a,s);
 }
 function giveHint(){
+  if(S.mode==='quest'){D.hints++;say(QUEST[qi].hint,'s-excite',true);return;}
   holdQuiet(5000);
   const dg=diagnose(), a=actFor(dg);
   if(!a || !a.ctl){ say('现在没有问题需要处理，随便玩吧！','s-happy',true); return; }
@@ -2896,11 +2981,11 @@ const STORY=[
     check:()=>S.state=='stable' || S.state==='stable' },
   { id:'crowd', name:{kid:'小动物们上车啦',adult:'第二步：满载',elder:'第二步：乘客上车'},
     desc:{kid:'把小动物加到 180 只以上，看看磁力够不够',adult:'载客 180 人以上并保持稳定（PD 会留稳态误差）',elder:'把乘客加到 180 人以上，看列车还能不能稳住'},
-    hold:3, setup:()=>{ S.load=190;S.m=NOMLOAD()+190*60; },
+    hold:3, setup:()=>{ S.load=0;S.m=NOMLOAD(); },
     check:()=>S.load>=180 && S.state==='stable' },
   { id:'wind', name:{kid:'遇到大风啦',adult:'第三步：强侧风',elder:'第三步：刮大风了'},
     desc:{kid:'风会把车吹得晃起来，把速度调小就稳了',adult:'侧风激励下把振幅压回 1.05 mm 以内',elder:'有风的时候车会晃，把速度调小一些'},
-    hold:4, setup:()=>{ S.speed=200; S.evt={id:'gust',n:'强侧风',gust:3.0}; S.evtT=18; },
+    hold:4, setup:()=>{ S.speed=200; S.evt={id:'gust',n:'强侧风',gust:1.7}; S.evtT=18; },
     check:()=>S.state==='stable' },
   { id:'tunnel', name:{kid:'穿过山洞',adult:'第四步：隧道限界',elder:'第四步：穿过隧道'},
     desc:{kid:'山洞很窄，高度要保持在 6 到 9 之间',adult:'间隙窗口收窄到 6–9 mm，保持 4 秒',elder:'隧道里空间小，高度保持在 6 到 9 毫米'},
@@ -2909,16 +2994,16 @@ const STORY=[
   { id:'curve', name:{kid:'转个弯！',adult:'第五步：小半径弯道',elder:'第五步：转个弯'},
     desc:{kid:'磁浮最厉害的一招：能转很小的弯。把「弯道有多急」调到 900 以下，「开多快」降到 150 以下，稳住 3 秒',adult:'弯道半径 ≤ 900 m 且侧向加速度 ≤ 0.8 m/s² 保持 3 秒（磁浮的招牌优势）',elder:'磁浮能转很小的弯。把弯道半径调到 900 米以下，速度放慢一点，稳住 3 秒'},
     hold:3, setup:()=>{ S.curve=1500; S.speed=200; S.evt=null; S.evtT=0; },
-    check:()=>S.curve<=900 && S.latAcc<=COMFORT && S.state==='stable' },
+    check:()=>S.curve<=900 && S.speed>0 && S.latAcc<=COMFORT && S.state==='stable' },
   { id:'arrive', name:{kid:'安全到站！',adult:'第六步：进站停车',elder:'第六步：列车进站'},
     desc:{kid:'把速度调到 0，让小飞车稳稳停下',adult:'降速到 0 并保持稳定',elder:'把速度调到 0，列车停下来'},
     hold:3, setup:()=>{ S.inTunnel=false; S.evt=null; S.curve=9000; },
-    check:()=>S.speed<=20 && S.state==='stable' }
+    check:()=>S.speed===0 && S.state==='stable' }
 ];
 function storyCheck(st){ return st.check(); }
 function setupStoryStep(){
   const st=STORY[storyIdx];
-  if(st.setup) st.setup();
+  S.evt=null; S.inTunnel=false; if(st.setup) st.setup();
   storyT=0; syncUI();
   say('<b>'+st.name[AUD]+'</b><br>'+st.desc[AUD], 's-excite');
   renderMission();
@@ -2939,34 +3024,35 @@ function updateStory(dt){
       setupStoryStep();
     }
   } else storyT=Math.max(0,storyT-dt*0.5);
-  renderMission();
+  const progress=document.querySelector('#mission .bar i');
+  if(progress&&STORY[storyIdx])progress.style.width=Math.min(100,storyT/STORY[storyIdx].hold*100)+'%';
 }
 
 const QUEST=[
   { n:'起浮', d:'让列车稳定悬浮在 8 mm', hint:'默认参数即可，等它收敛',
-    setup:()=>{S.load=0;S.speed=0;S.gRef=8*MM;}, need:3, check:()=>S.state==='stable' },
+    setup:()=>{S.load=0;S.speed=0;S.gRef=8*MM;}, need:3, check:()=>Math.abs(rmm()-8)<.05&&S.state==='stable' },
   { n:'精调', d:'把目标调到 6 mm 并稳定保持', hint:'拖动列车或滑块，注意电流会上升',
     setup:()=>{S.gRef=8*MM;}, need:3, check:()=>S.state==='stable' && Math.abs(rmm()-6)<0.4 },
   { n:'抗扰', d:'施加扰动后 3 秒内恢复稳定', hint:'点「施加扰动」，靠 Kd 快速收敛',
-    setup:()=>{S.Kd=300;}, need:3, check:()=>S.state==='stable' },
+    setup:()=>{S.Kd=300;}, need:3, check:()=>qFlag && S.state==='stable' },
   { n:'满载', d:'载客 180 人并稳定保持', hint:'PD 会留稳态误差 —— 切 PID 给 Ki',
-    setup:()=>{S.load=180;S.m=NOMLOAD()+180*60;}, need:3, check:()=>S.state==='stable' && Math.abs(dev())<0.35 },
+    setup:()=>{S.load=180;S.m=NOMLOAD()+180*60;}, need:3, check:()=>S.load===180 && S.state==='stable' && Math.abs(dev())<0.35 },
   { n:'驯服振荡', d:'制造振荡，再把 Kd 加大调回稳定', hint:'点「制造振荡」，然后 Kd 加到 700+',
-    setup:()=>{}, need:3, check:()=>qFlag && S.state==='stable' },
+    setup:()=>{}, need:3, check:()=>qFlag && S.type!=='P' && S.Kd>=300 && S.state==='stable' },
   { n:'隧道', d:'间隙保持在 6–9 mm 通过隧道', hint:'目标设 8 mm，限速 120',
     setup:()=>{S.inTunnel=true;S.speed=120;}, need:4, check:()=>gmm()>=5.9&&gmm()<=9.1&&S.state!=='oscillating' },
   { n:'急弯', d:'R = 800 m 弯道上，侧向加速度 ≤ 0.8 m/s² 保持 3 秒', hint:'a = v²/R —— 把速度降到 √(0.8×800) ≈ 90 km/h 以下',
-    setup:()=>{S.curve=800;S.speed=250;}, need:3, check:()=>S.latAcc<=COMFORT&&S.state==='stable' },
+    setup:()=>{S.curve=800;S.speed=250;}, need:3, check:()=>S.curve===800&&S.speed>0&&S.latAcc<=COMFORT&&S.state==='stable' },
   { n:'高速过弯', d:'R = 3000 m 弯道，300 km/h 且不触发导向饱和', hint:'a = v²/R ≈ 2.3 m/s²：降速或把半径调大，导向力上限约 15% 车重',
-    setup:()=>{S.curve=3000;S.speed=300;}, need:3, check:()=>S.state==='stable'&&S.guideUse<=1 },
+    setup:()=>{S.curve=3000;S.speed=300;}, need:3, check:()=>S.speed===300&&S.curve<9000&&S.state==='stable'&&S.guideUse<=1 },
   { n:'BOSS 救援', d:'分区失压 + 200 人，把车救回稳定', hint:'切 PID，Ki 拧到 4000',
-    setup:()=>{S.fault='volt';S.load=200;S.m=NOMLOAD()+200*60;}, need:5, check:()=>S.state==='stable'&&Math.abs(dev())<0.6 }
+    setup:()=>{S.fault='volt';S.load=200;S.m=NOMLOAD()+200*60;}, need:5, check:()=>S.load===200&&S.fault==='volt'&&S.state==='stable'&&Math.abs(dev())<0.6 }
 ];
 function resetQuest(){
   qPhase='idle'; qT=0; qDev=0; qFlag=false;
   S.inTunnel=false; S.fault='none';
   doReset(false);
-  const q=QUEST[qi]; if(q&&q.setup) q.setup();
+  const q=QUEST[qi]; if(q&&q.setup) q.setup(); renderCtls();
   syncUI(); renderMission();
   say('<b>第 '+(qi+1)+' 关 · '+q.n+'</b><br>'+q.d,'s-excite');
 }
@@ -2982,7 +3068,7 @@ function updateQuest(dt){
       qStars[qi]=Math.max(qStars[qi]||0,st);
       LS.set('mlab_stars',JSON.stringify(qStars));
       if(st===3) unlock('star');
-      if(qi>=QUEST.length-1) unlock('all');
+      if(QUEST.every((_,i)=>qStars[i]>0)) unlock('all');
       if(qi===3) unlock('full');
       toast('第 '+(qi+1)+' 关通过！','★'.repeat(st)+'☆'.repeat(3-st)+'  最大偏差 '+qDev.toFixed(2)+' mm','good');
       chord([660,880,1100]);
@@ -2990,7 +3076,8 @@ function updateQuest(dt){
       renderMission();
     }
   } else { qPhase='idle'; qT=0; }
-  renderMission();
+  const progress=document.querySelector('#mission .bar i');
+  if(progress)progress.style.width=Math.min(100,qT/q.need*100)+'%';
 }
 
 const EVENTS=[
@@ -3006,6 +3093,7 @@ const EVENTS=[
 ];
 let evtTimer=0;
 function startRun(){
+  doReset(true);
   S.runOn=true; S.hp=3; S.combo=0; S.comboMax=0; S.score=0; S.km=0; S.dead=false;
   S.speed=200; S.load=0; S.m=NOMLOAD(); S.fault='none'; S.inTunnel=false;
   S.g=8*MM; S.v=0; S.gRef=8*MM; S.ctrl=true;
@@ -3030,14 +3118,14 @@ function updateRun(dt){
       if(S.combo>=5) unlock('combo'); }
   } else { steadyT=0; }
   if(S.speed>=450&&S.state==='stable') unlock('fast');
-  evtTimer-=dt;
+  if(!S.evt) evtTimer-=dt;
   if(evtTimer<=0){ fireEvent(); evtTimer=9+Math.random()*9; }
-  if(S.evt){ S.evtT-=dt; if(S.evtT<=0){ endEvent(true); } }
+  if(S.evt){ S.evtT-=dt; if(S.evtT<=0){ endEvent(S.state==="stable"&&S.guideUse<=1); } }
 }
 function fireEvent(){
   const pool=EVENTS.filter(e=>solvable(e.id));
   const e=pool[Math.floor(Math.random()*pool.length)];
-  S.evt=e; S.evtT=e.dur; D.evtAll++;
+  S.evt=e; S.evtT=e.dur||6; D.evtAll++;
   if(e.on) e.on();
   if(e.gust) e.gust=e.gust;
   syncUI(); logOp('事件：'+e.n);
@@ -3067,11 +3155,18 @@ function hideEvtBadge(){ const b=document.getElementById('evtB'); if(b) b.style.
 
 /* ═════════════ 10. 生命周期 ═════════════ */
 function doReset(full){
+  sampleTicks=plotTicks=remainder=steadyFrames=steadyT=0;
+  S.t=S.simT=S.speed=S.amp=0;
+  S.dead=S.paused=PENDING_EVAL=false;
+  evalHold=0; lastResultKey=''; bufG.length=bufI.length=bufTarget.length=0;
+  document.getElementById('actBox').style.display='none';
+  const pause=document.getElementById('bFreeze');
+  pause.textContent='暂停';pause.classList.remove('cy');
   S.g=8*MM; S.v=0; S.gRef=8*MM; S.Imax=60; S.load=0; S.m=NOMLOAD();
   S.Kp=6000; S.Kd=300; S.Ki=0; S.type='PD'; S.integ=0; S.ctrl=true; S.fault='none';
   S.down=false; S.downT=0; S.evt=null; S.evtT=0; S.inTunnel=false; S.gust=0;
   S.curve=9000; S.latAcc=0; S.guideUse=0; S.tilt=0;
-  oscBuf.length=0; parts.length=0; S.state='settling';
+  oscBuf.length=0; parts.length=0; S.state='settling'; S.I=I0();
   S.frozen=null; closeFrozen();
   hideEvtBadge(); clearHot(); pendingAct=null;
   if(full){
@@ -3081,8 +3176,8 @@ function doReset(full){
   syncUI(); renderMission();
 }
 function crash(kind){
-  S.fails++; D.fails++;
-  if(S.mode==='run'){
+  D.fails++; PENDING_EVAL=false; if(S.mode==="run"&&S.evt) endEvent(false);
+  if(S.mode==='run'&&S.runOn){
     S.hp--; S.combo=0; S.down=(kind==='landed'); S.downT=0;
     renderMission();
     if(S.hp<=0){ S.dead=true; S.runOn=false;
@@ -3211,9 +3306,10 @@ function resumeFromFrozen(){
   beep(620,.16,'triangle',.05);
 }
 function toggleFreeze(){
+  if(S.frozen||S.dead||(S.mode==='run'&&!S.runOn))return;
   S.paused=!S.paused;
   const b=document.getElementById('bFreeze');
-  if(b){ b.textContent=S.paused?'▶ 继续跑':'⏸ 定格看看'; b.classList.toggle('cy',S.paused); }
+  if(b){ b.textContent=S.paused?'继续':'暂停'; b.classList.toggle('cy',S.paused); }
   say(S.paused? '⏸ <b>已定格</b>：仿真停住，你可以慢慢看数据。再点一次「继续跑」。'
               : '▶ 继续运行。','s-happy',true);
 }
@@ -3243,27 +3339,37 @@ function renderCtls(){
   box.innerHTML=h;
   list.forEach(id=>{
     const c=CTLS[id], el=document.getElementById('ctl_'+id); if(!el) return;
+    el.setAttribute('aria-label',T(lab(id)));el.title=T(c.sub?.[AUD]||lab(id));
     if(c.sel){
       el.value=c.get();
-      el.onchange=()=>{ c.set(el.value); logOp(lab(id)+' → '+el.value); D.cells.add(cellKey()); hotSay(); };
+      el.onchange=()=>{ c.set(el.value); syncUI(); D.cells.add(cellKey());hotSay(lab(id)+' → '+el.value); };
     } else {
       el.oninput=()=>{ const v=parseFloat(el.value); c.set(v);
         document.getElementById('v_'+id).textContent=c.fmt(v);
-        D.cells.add(cellKey()); hotSay(); };
+        D.cells.add(cellKey()); markAdjusted(); };
+      el.onchange=()=>hotSay(lab(id)+' → '+el.value);
     }
   });
   const bb=document.getElementById('actBtns');
-  bb.innerHTML=AU_().btns.map(id=>{
+  const actions=[...AU_().btns,AUD==='elder'?'pokeSoft':'poke'];
+  if(S.mode==='quest'&&qi===4)actions.push('chaos');
+  bb.innerHTML=actions.map(id=>{
     const l=btnLab(id); if(!l) return '';
     return '<button class="btn" data-b="'+id+'">'+l+'</button>';
   }).join('');
   bb.querySelectorAll('button').forEach(b=>{
-    b.onclick=()=>{ const fn=BTNS[b.dataset.b]; if(fn){ fn.fn(); renderCtls(); } };
+    b.onclick=()=>{ const fn=BTNS[b.dataset.b]; if(fn){
+      if(S.mode==='quest'&&((qi===2&&b.dataset.b==='poke')||(qi===4&&b.dataset.b==='chaos'))){qFlag=true;qT=0;}
+      fn.fn(); syncUI(); } };
   });
   document.getElementById('gWho').textContent=AU_().who;
 }
 function lab(id){ const c=CTLS[id]; return (c&&c.lab[AUD])||id; }
 function syncUI(){
+  for(const id of ['ki','kd']){
+    const input=document.getElementById('ctl_'+id);
+    if(input)input.disabled=id==='ki'?S.type!=='PID':S.type==='P';
+  }
   AU_().ctls.forEach(id=>{
     const c=CTLS[id];
     const el=document.getElementById('ctl_'+id); if(!el) return;
@@ -3285,6 +3391,7 @@ function renderHUD(){
   const sm={stable:['稳定',AU_().T.stable],settling:['调节中','调节中'],oscillating:['振荡',AU_().T.osc],
     contact:['吸死',AU_().T.stick],landed:['落地',AU_().T.down],idle:['待机','待机']};
   const s=sm[S.state]||sm.settling;
+  document.getElementById('bFreeze').disabled=!!S.frozen||S.dead||(S.mode==='run'&&!S.runOn);
   const elder=AUD==='elder';
   const curLab = AUD==='kid'?'磁力':(elder?'磁铁力气':'电流');
   let h='<div class="chip"><span class="st '+S.state+'"></span>'+(AUD==='adult'?s[0]:s[1])+'</div>'
@@ -3304,6 +3411,7 @@ function renderHUD(){
 }
 function renderMission(){
   const el=document.getElementById('mission');
+  el.style.display=S.mode==='sandbox'?'none':'block';
   let h='';
   if(S.mode==='story'){
     const st=STORY[storyIdx];
@@ -3324,7 +3432,7 @@ function renderMission(){
     h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
     h+='<div class="md" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'
       +'<button class="btn" onclick="prevQ()">上一关</button>'
-      +'<button class="btn" onclick="nextQ()">'+(qPhase==='done'?'下一关 →':'跳过')+'</button>'
+      +'<button class="btn" onclick="nextQ()">'+(qi===QUEST.length-1?'自由实验':qPhase==='done'?'下一关 →':'跳过')+'</button>'
       +'<button class="btn" onclick="resetQuest()">重来</button>'
       +'<button class="btn" onclick="giveHint()">提示</button></div>';
   } else if(S.mode==='run'){
@@ -3342,9 +3450,14 @@ function renderMission(){
     h='<div class="mh"><span class="mt">自由沙盒</span></div>';
   }
   el.innerHTML=h;
+  if(S.mode==='quest'||S.mode==='story'){
+    const desc=document.createElement('div');
+    desc.className='md';desc.textContent=S.mode==='quest'?QUEST[qi].d:(STORY[storyIdx]?.desc[AUD]||'');
+    el.querySelector('.mh').after(desc);
+  }
 }
 function prevQ(){ qi=Math.max(0,qi-1); resetQuest(); }
-function nextQ(){ qi=Math.min(QUEST.length-1,qi+1); resetQuest(); }
+function nextQ(){ if(qi===QUEST.length-1)return setMode('sandbox'); qi=Math.min(QUEST.length-1,qi+1); resetQuest(); }
 function renderStat(){
   const mins=((Date.now()-D.t0)/60000);
   const el=document.getElementById('statBox');
@@ -3515,11 +3628,9 @@ function openData(){
     +'<div class="kv"><span>主动提问次数</span><b>'+D.asks+'</b></div>'
     +'<div class="kv"><span>采纳建议次数</span><b>'+D.hints+'</b></div>'
     +'<div class="kv"><span>事件处置成功率</span><b>'+(D.evtAll? (D.evtOK+'/'+D.evtAll) : '—')+'</b></div>'
-    +'<div class="kv"><span>AI 陪练完成</span><b>'+D.ai.done+'/'+D.ai.total+'</b></div>'
     +'<div class="kv"><span>当前间隙 / 电流</span><b>'+gmm().toFixed(2)+' mm / '+S.I.toFixed(1)+' A</b></div>'
     +'<div class="kv"><span>当前诊断</span><b>'+diagnose().key+'</b></div>'
-    +'<div class="note">这些数据可用于人因实验：对比不同人群版本下的操作次数、失稳率、提示依赖度（D.hints / D.ops），'
-    +'即可验证"引导强度是否匹配用户能力"这一交互设计假设。</div>'
+    +'<div class="note">导出包含本次会话的操作记录和最近 10 秒的曲线数据。每 0.05 秒采样一次。</div>'
     +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
     +'<button class="btn cy" onclick="exportJSON()">导出 JSON</button>'
     +'<button class="btn" onclick="resetAll()">清空本地记录</button></div>';
@@ -3532,6 +3643,7 @@ function exportJSON(){
       ai:D.ai,stars:S.stars,questStars:qStars},
     state:{g:+gmm().toFixed(3),gRef:+rmm().toFixed(2),I:+S.I.toFixed(2),Kp:S.Kp,Kd:S.Kd,Ki:S.Ki,
       type:S.type,fault:S.fault,load:S.load,speed:S.speed,diagnose:diagnose().key},
+    samples:bufG.map((gap,i)=>({relativeSeconds:+((i+1-bufG.length)*.05).toFixed(2),gapMM:gap,targetMM:bufTarget[i],currentA:bufI[i]})),
     log:D.log, achievements:[...gotAch]};
   const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');
@@ -3539,8 +3651,9 @@ function exportJSON(){
   toast('已导出','数据文件已开始下载','good');
 }
 function resetAll(){
+  if(!confirm(T('确认清空本机成就、关卡星级和最高分？')))return;
   LS.rm('mlab_ach'); LS.rm('mlab_stars'); LS.rm('mlab_best');
-  gotAch=new Set(); qStars={}; D.best=0; toast('已清空','本地记录已重置');
+  gotAch=new Set(); qStars={}; D.best=0; renderAch(); renderStat(); renderMission(); openData(); toast('已清空','本地记录已重置');
 }
 const THEORY=[
   ['直接操纵 (Shneiderman)','连续表示对象 + 物理动作 + 可逆增量 + 即时反馈','直接拖动列车设定目标间隙，松手即生效，拖动中显示前馈提示','画布列车 + 间隙滑块'],
@@ -3696,13 +3809,16 @@ function guideAlarm(dt){
   return;
 }
 
+let sampleTicks=0,plotTicks=0,remainder=0;
 let last=performance.now(), frame=0;
 function loop(now){
   const dtr=Math.min(0.05,(now-last)/1000)||0.016; last=now; frame++;
-  skyPhase+=dtr*0.6;
+  if(!document.getElementById('app').classList.contains('on')){ requestAnimationFrame(loop); return; }
+  const moving=!S.paused&&!S.dead&&!S.frozen&&(S.mode!=='run'||S.runOn);
+  if(moving) skyPhase+=dtr*0.6;
   if(shakeT>0) shakeT-=dtr;
   if(flashT>0) flashT-=dtr*1.6;
-  camX += (S.speed||0)*dtr*0.55;
+  if(moving) camX += (S.speed||0)*dtr*0.55;
 
   /* 定格：仿真完全停住，等用户看完解释点「知道了，继续」（旅程模式带倒计时） */
   if(S.frozen){
@@ -3710,30 +3826,37 @@ function loop(now){
     if(S.frozen.auto>0 && S.frozen.t>=S.frozen.auto) resumeFromFrozen();
   }
 
-  if(!S.paused && !S.dead && !S.frozen){
-    const simDt = dtr;                                   // 与评估计时保持一致，不再 4× 慢放
-    const n=Math.min(1200,Math.max(1,Math.round(simDt/DT)));
-    let crashed=null, sample=0;
-    const SAMPLE_EVERY=Math.round(0.016/DT);
-    for(let i=0;i<n;i++){
-      const r=step(DT); if(r){ crashed=r; break; }
-      if(++sample>=SAMPLE_EVERY){ sample=0; const st=judge(); if(S.state!=='contact'&&S.state!=='landed') S.state=st; }
+  if(!S.paused && !S.dead && !S.frozen && (S.mode!=='run'||S.runOn)){
+    remainder+=dtr;
+    const limit=Math.floor(remainder/DT);
+    remainder-=limit*DT;
+    let crashed=null,n=0;
+    while(n<limit){
+      n++;
+      crashed=step(DT);
+      if(crashed) break;
+      if(++sampleTicks>=320){ sampleTicks=0; S.state=judge(); }
+      if(++plotTicks>=1000){ plotTicks=0; pushBuf(); }
     }
     S.simT+=n*DT;
     if(crashed){ S.state=crashed; crash(crashed); }
-    if(frame%3===0){ pushBuf(); }
+    if(!crashed){
+      if(S.mode==='quest') updateQuest(n*DT);
+      if(S.mode==='story') updateStory(n*DT);
+      if(S.mode==='run'){updateRun(n*DT);if(S.runOn&&frame%10===0) renderMission();}
+    }
     updateCurve(dtr);
-    guideAlarm(dtr);
+    if(!crashed) guideAlarm(dtr);
     /* 单一调参场景：只在「用户调整后」评估一次结果 —— 稳了撒花，有问题停下告知。
        平时不自动播报，文字不再一直晃。 */
     if(PENDING_EVAL && !S.frozen){
       evalHold+=n*DT;                 // 按实际推进的物理时间计，与帧率/慢放无关
       if(evalHold>EVAL_DELAY){ evalHold=0; PENDING_EVAL=false; evaluateAdjustment(); }
     }
-    if(S.state==='stable'){ steadyFrames=(steadyFrames||0)+1; if(steadyFrames>90) unlock('first'); } else steadyFrames=0;
+    if(S.state==='stable'){ steadyFrames+=n*DT; if(steadyFrames>1.5) unlock('first'); } else steadyFrames=0;
   }
-  stepP(dtr);
-  draw(dtr); drawMini();
+  if(moving) stepP(dtr);
+  draw(moving?dtr:0); drawMini();
   if(frame%6===0){ renderHUD(); }
   if(frame%30===0){ renderStat(); }
   requestAnimationFrame(loop);
@@ -3741,11 +3864,27 @@ function loop(now){
 let steadyFrames=0;
 
 /* ═════════════ 15. 人群切换与初始化 ═════════════ */
+function goHome(){
+  document.getElementById('pick').classList.remove('hide');
+  document.getElementById('app').classList.remove('on');
+  document.getElementById('app').inert=true;
+  document.body.className=LANG==='en-US'?'lang-en':'';
+}
 function setAud(a){
+  document.getElementById('app').inert=false;
   AUD=a;
-  document.body.className='aud-'+a;
+  document.body.className='aud-'+a+(LANG==='en-US'?' lang-en':'');
   document.querySelectorAll('#segAud button').forEach(b=>b.classList.toggle('on',b.dataset.aud===a));
-  S.aud=a; S.mode='sandbox';
+  S.aud=a;
+  const modes={sandbox:'自由实验',story:'分步体验',quest:'关卡挑战',run:'旅程挑战'};
+  const bar=document.getElementById('segMode');
+  bar.innerHTML='';
+  for(const m of Object.keys(modes)) if(AU_().modes.includes(m)){
+    const b=document.createElement('button');b.dataset.m=m;b.textContent=modes[m];
+    b.onclick=()=>{if(S.mode!==m)setMode(m)};bar.appendChild(b);
+  }
+  setMode('sandbox');
+  document.querySelector('main').scrollTop=document.querySelector('aside').scrollTop=0;
   // 参数与讲解
   oscBuf.length=0; parts.length=0;
   S.frozen=null; closeFrozen(); S.paused=false;
@@ -3756,7 +3895,7 @@ function setAud(a){
     adult:'调参数让列车稳稳浮住：稳了撒花，出问题会停下告知。用「一键调整」自动修好，「复原」回到初始。',
     elder:'您好，我是小浮 🧓 慢慢调，浮稳了我撒花给您看，有问题我会停下来告诉您。'
   };
-  say(greet[a],'s-happy');
+  if(a==='adult')say('上下拖动列车改变目标间隙，或施加扰动，观察间隙如何回到目标值。','s-happy',true);else setMode('story');
   fitCanvas(); initScenery();
   try{ applyLangStatic(); translateAll(); }catch(e){}
 }
@@ -3764,7 +3903,9 @@ function setMode(m){
   if(!AU_().modes.includes(m)){ toast('该版本暂不支持此模式','请切换到成人版','warn'); return; }
   S.mode=m; S.runOn=false; S.dead=false; S.inTunnel=false; S.evt=null; hideEvtBadge();
   document.querySelectorAll('#segMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  doReset(false);
+  S.combo=S.stars=S.km=0;
+  renderCtls();
+  doReset(true);
   if(m==='story'){ storyIdx=0; storyT=0; S.stars=0; setupStoryStep(); }
   else if(m==='quest'){ qi=0; resetQuest(); }
   else if(m==='run'){ renderMission(); say('准备好就点下面绿色按钮出发。','s-excite'); }
@@ -3773,6 +3914,8 @@ function setMode(m){
 }
 function init(){
   aiCfgLoad();
+  document.getElementById('app').inert=true;
+  new ResizeObserver(fitCanvas).observe(document.getElementById('cvwrap'));
   document.querySelectorAll('#pick .pk-card').forEach(c=>{
     c.onclick=()=>{ document.getElementById('pick').classList.add('hide');
       document.getElementById('app').classList.add('on');
@@ -3823,13 +3966,13 @@ function init(){
     const r=cv.getBoundingClientRect();
     const x=e.clientX-r.left, y=e.clientY-r.top;
     const gy=H*0.70, by=gy-Math.max(3,gmm()*PX());
-    if(y>by-150 && y<gy+40 && x>W*0.15 && x<W*0.85){ dragging=true; cv.setPointerCapture(e.pointerId); y0=y; g0=rmm(); cv.style.cursor='grabbing'; }
+    if(!S.frozen&&y>by-150 && y<gy+40 && x>W*0.15 && x<W*0.85){ dragging=true; cv.setPointerCapture(e.pointerId); y0=y; g0=rmm(); cv.style.cursor='grabbing'; }
   });
   cv.addEventListener('pointermove',e=>{
     if(!dragging) return;
     const r=cv.getBoundingClientRect();
     const d=(y0-(e.clientY-r.top))/PX();
-    const nv=Math.max(3,Math.min(16, g0+d));
+    const nv=Math.round(Math.max(3,Math.min(16,g0+d))*10)/10;
     S.gRef=nv*MM; syncUI();
     D.cells.add(cellKey());
     if(nv<6) showCoachBar(AUD==='kid'?'太低啦，会被吸住！':(AUD==='elder'?'太低了，容易被吸住':'目标过小：有吸死风险'));
@@ -3840,13 +3983,15 @@ function init(){
     logOp('拖动列车 → 目标 '+rmm().toFixed(1)+' mm');
     hotSay('拖动');
   });
+  cv.addEventListener('pointercancel',()=>{dragging=false;cv.style.cursor='';hideCoachBar();});
   // 键盘
   window.addEventListener('keydown',e=>{
+    if(!document.getElementById('app').classList.contains('on')||document.querySelector('.modal.on')||e.target.matches('input,select,textarea')||e.ctrlKey||e.altKey||e.metaKey)return;
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){
       const d=(e.key==='ArrowUp'?0.5:-0.5);
       S.gRef=Math.max(3,Math.min(16,rmm()+d))*MM; syncUI(); hotSay('键盘调整'); e.preventDefault();
     }
-    if(e.key==='r'||e.key==='R') doReset(true);
+    if(e.key==='r'||e.key==='R') restoreAll();
     if(e.key==='h'||e.key==='H') giveHint();
   });
   window.addEventListener('resize',()=>{ fitCanvas(); });
